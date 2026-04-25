@@ -72,6 +72,7 @@ ol[role="list"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
   padding: 1rem 0;
 }
@@ -87,12 +88,49 @@ ol[role="list"] {
   color: var(--secondary-color);
 }
 
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--secondary-color);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--secondary-color);
+  padding: 0.5rem 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.primary-navigation {
+  width: 100%;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  visibility: hidden;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.25s ease;
+}
+
+.primary-navigation.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  max-height: 20rem;
+}
+
 .primary-menu {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
   list-style: none;
-  padding: 0;
+  padding: 0.75rem 0 0;
 }
 
 .primary-menu a {
@@ -140,4 +178,26 @@ ol[role="list"] {
 .button--primary:hover,
 .button--primary:focus-visible {
   background: var(--secondary-color);
+}
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .primary-navigation {
+    width: auto;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .primary-menu {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 0;
+  }
 }

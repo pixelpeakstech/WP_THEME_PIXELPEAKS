@@ -33,7 +33,16 @@
 			<?php endif; ?>
 		</div>
 
-		<nav class="primary-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'pixelpeaks-base' ); ?>">
+		<button
+			class="menu-toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="primary-navigation"
+		>
+			<span class="menu-toggle__label"><?php esc_html_e( 'Menu', 'pixelpeaks-base' ); ?></span>
+		</button>
+
+		<nav id="primary-navigation" class="primary-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'pixelpeaks-base' ); ?>">
 			<?php
 			wp_nav_menu(
 				array(
