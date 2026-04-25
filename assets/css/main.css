@@ -1,0 +1,143 @@
+:root {
+  --primary-color: #1a73e8;
+  --secondary-color: #0f172a;
+  --surface-color: #ffffff;
+  --text-color: #111827;
+  --muted-text: #4b5563;
+  --radius-md: 0.625rem;
+  --container-width: 72rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color: var(--text-color);
+  background: var(--surface-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+.container {
+  width: min(100% - 2rem, var(--container-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.site-logo img {
+  max-height: 3rem;
+  width: auto;
+}
+
+.site-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.primary-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.primary-menu a {
+  color: var(--secondary-color);
+  font-weight: 600;
+}
+
+.primary-menu a:hover,
+.primary-menu a:focus-visible {
+  color: var(--primary-color);
+}
+
+.hero {
+  padding: 5rem 0;
+  background: linear-gradient(160deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.hero__inner {
+  max-width: 44rem;
+}
+
+.hero__title {
+  margin-bottom: 1.5rem;
+  color: var(--secondary-color);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.button--primary {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.button--primary:hover,
+.button--primary:focus-visible {
+  background: var(--secondary-color);
+}
